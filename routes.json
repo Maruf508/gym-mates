@@ -1,0 +1,177 @@
+{
+  "usage": {
+    "groupBy": {
+      "enum": ["day", "month", "endpoint"],
+      "type": "string",
+      "required": false
+    },
+    "from": { "type": "string", "required": false },
+    "to": { "type": "string", "required": false }
+  },
+  "usage/current": {},
+  "calculator/bmr": {
+    "height": { "minimum": 1, "type": "number", "required": true },
+    "age": { "minimum": 1, "type": "number", "required": true },
+    "weight": { "minimum": 1, "type": "number", "required": true },
+    "gender": { "enum": ["male", "female"], "type": "string", "required": true }
+  },
+  "calculator/tdee": {
+    "height": { "minimum": 1, "type": "number", "required": true },
+    "age": { "minimum": 1, "type": "number", "required": true },
+    "weight": { "minimum": 1, "type": "number", "required": true },
+    "gender": {
+      "enum": ["male", "female"],
+      "type": "string",
+      "required": true
+    },
+    "activityLevel": {
+      "enum": ["sedentary", "lightlyActive", "active", "veryActive"],
+      "type": "string",
+      "required": true
+    }
+  },
+  "calculator/bmi": {
+    "height": { "minimum": 1, "type": "number", "required": true },
+    "weight": { "minimum": 1, "type": "number", "required": true }
+  },
+  "calculator/ibw": {
+    "height": { "minimum": 1, "type": "number", "required": true }
+  },
+  "muscles/search": {
+    "query": { "type": "string", "required": false },
+    "bodyPart": {
+      "enum": ["Legs", "Back", "Chest", "Shoulders", "Arms", "Core", "Neck"],
+      "type": "string",
+      "required": false
+    },
+    "limit": {
+      "minimum": 1,
+      "maximum": 100,
+      "type": "number",
+      "required": false
+    },
+    "offset": {
+      "minimum": 0,
+      "maximum": 100,
+      "type": "number",
+      "required": false
+    },
+    "group": { "type": "string", "required": false }
+  },
+  "muscles/{id}": { "id": { "type": "string", "required": true } },
+  "muscle-groups": {},
+  "exercises/search": {
+    "query": { "type": "string", "required": false },
+    "bodyPart": { "required": false },
+    "type": { "required": false },
+    "limit": {
+      "minimum": 1,
+      "maximum": 100,
+      "type": "number",
+      "required": false
+    },
+    "offset": {
+      "minimum": 0,
+      "maximum": 1000,
+      "type": "number",
+      "required": false
+    },
+    "equipment": { "type": "array", "required": false },
+    "muscle": { "type": "string", "required": false },
+    "muscleRole": {
+      "enum": ["target", "synergist", "any"],
+      "type": "string",
+      "required": false
+    },
+    "family": { "type": "string", "required": false },
+    "tier": { "required": false },
+    "trackingType": { "required": false },
+    "laterality": { "required": false },
+    "ids": { "type": "string", "required": false },
+    "sort": {
+      "enum": ["relevance", "popularity", "name", "difficulty"],
+      "type": "string",
+      "required": false
+    },
+    "category": { "required": false },
+    "difficulty": { "required": false },
+    "muscleGroup": { "type": "string", "required": false },
+    "purpose": { "required": false },
+    "force": { "required": false },
+    "include": {
+      "enum": ["default", "all"],
+      "type": "string",
+      "required": false
+    },
+    "group": { "type": "boolean", "required": false },
+    "suggest": { "type": "boolean", "required": false },
+    "facets": { "type": "boolean", "required": false }
+  },
+  "exercises/suggest": {
+    "q": { "type": "string", "required": true },
+    "limit": {
+      "minimum": 1,
+      "maximum": 10,
+      "type": "number",
+      "required": false
+    }
+  },
+  "exercises/{id}": { "id": { "type": "string", "required": true } },
+  "exercises/{id}/alternatives": {
+    "id": { "type": "string", "required": true },
+    "limit": { "type": "number", "required": false }
+  },
+  "muscles/{id}/exercises": {
+    "id": { "type": "string", "required": true },
+    "query": { "type": "string", "required": false },
+    "type": { "required": false },
+    "limit": {
+      "minimum": 1,
+      "maximum": 100,
+      "type": "number",
+      "required": false
+    },
+    "offset": {
+      "minimum": 0,
+      "maximum": 1000,
+      "type": "number",
+      "required": false
+    },
+    "equipment": { "type": "array", "required": false },
+    "muscleRole": {
+      "enum": ["target", "synergist", "any"],
+      "type": "string",
+      "required": false
+    },
+    "tier": { "required": false },
+    "sort": {
+      "enum": ["relevance", "popularity", "name", "difficulty"],
+      "type": "string",
+      "required": false
+    },
+    "category": { "required": false },
+    "difficulty": { "required": false },
+    "include": {
+      "enum": ["default", "all"],
+      "type": "string",
+      "required": false
+    }
+  },
+  "exercises/{id}/heatmap": {
+    "id": { "type": "string", "required": true },
+    "view": {
+      "enum": ["front", "back", "both"],
+      "type": "string",
+      "required": false
+    },
+    "target": { "type": "string", "required": false },
+    "secondary": { "type": "string", "required": false },
+    "base": { "type": "string", "required": false },
+    "body": { "type": "string", "required": false },
+    "outline": { "type": "string", "required": false }
+  },
+  "equipment": {},
+  "categories": {},
+  "families": {},
+  "meta": {}
+}

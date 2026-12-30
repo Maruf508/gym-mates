@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gym Mates • Training community</title>
+    <link rel="stylesheet" href="leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="leaflet.js"></script>
+    <script defer src="cluster.js"></script>
+    <script defer src="parts.js"></script>
+    <script defer src="geo.js"></script>
+    <script defer src="venues.js"></script>
+    <script defer src="directory.js"></script>
+    <script defer src="guides.js"></script>
+    <script defer src="community.js"></script>
+    <script defer src="countries.js"></script>
+    <script defer src="features.js"></script>
+    <script defer src="train.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button class="brand" data-page="Feed">
+          <svg viewBox="0 0 44 36" width="42" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0 29 13 5h8L8 29zm12 0L25 5h8L20 29zm12 0 10-18 5 8-6 10z"
+            /></svg
+          >Gym Mates
+        </button>
+        <label id="searchBox"
+          ><input
+            type="search"
+            id="search"
+            placeholder="Search posts, tags or people"
+            aria-label="Search posts, tags or people"
+            maxlength="80"
+        /></label>
+        <div id="account"></div>
+      </div>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav id="nav"></nav>
+        <div id="note"></div>
+      </aside>
+      <main id="main"></main>
+      <section id="rail" aria-label="Community suggestions"></section>
+    </div>
+    <footer>
+      Made with <span aria-label="love">♥</span> in Bangladesh &nbsp; · &nbsp;
+      <a href="https://github.com/Maruf508" target="_blank" rel="noopener"
+        >Maruf508 ↗</a
+      >
+    </footer>
+    <dialog id="modal"></dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
