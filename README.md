@@ -1,82 +1,398 @@
 # Gym Mates
 
-A social workout journal for sharing training updates, following other athletes and finding ideas for the next session.
+**Train. Connect. Share. Stay Motivated.**
 
-I built the first version for university coursework using JavaScript, Express and MongoDB. This portfolio edition keeps the original idea and adds two ways to try it, a redesigned feed, photo processing, private bookmarks and automated tests.
+Gym Mates is a social fitness and workout journal designed to help athletes and fitness enthusiasts share their training progress, connect with others, discover gyms and find inspiration for their next workout.
 
-## Run the full application
+## 🌐 Live Application
 
-Start with the server for live search. Copy `.env.example` to `.env`, set `GYMFIT_API_KEY` and `GEOAPIFY_API_KEY`, then run `npm ci` and `npm start` with Node.js 24.15 or later. Open [Gym Mates](http://127.0.0.1:8080) and create an account for Train. To test the live site use this address, as directly opening the HTML enters the old offline mode. See [release checks](RELEASE.md).
+**[🚀 Launch Gym Mates](https://gym-mates-ok2e.onrender.com/)**
 
-## Other ways to try it
+The full application is deployed on Render and accessible directly through your browser. No installation is required.
 
-**Browser demo** — Open [docs/index.html](docs/index.html) locally in a modern browser after downloading the repository. No installation or account is required. Start as Alex Morgan, follow another member, post a workout and open More for Following and Saved. Reset in More restores the examples. Changes are stored in this browser only. Use sample photos and avoid personal information.
+- Create your own account.
+- Share workouts and training progress.
+- Connect with other fitness enthusiasts.
+- Discover exercises and nearby gyms.
+- Explore personalised training features.
+- Receive daily motivational quotes.
 
-**Full application** — Install Node.js 24.15 or newer. From the project root run the following commands.
+**Live website:** https://gym-mates-ok2e.onrender.com/
+
+**Source code:** [GitHub Repository](https://github.com/Maruf508/gym-mates)
+
+> The hosted application may take a little longer to load after a period of inactivity. External API features depend on service availability and configured credentials.
+
+## 📖 About the Project
+
+Gym Mates originally began as a university coursework project built using JavaScript, Express and MongoDB.
+
+This updated portfolio edition expands on the original concept with a redesigned interface, SQLite database integration, improved photo processing, private bookmarks, social networking features, external API integrations and automated testing.
+
+The project demonstrates practical full-stack development, REST API integration, authentication, database management, responsive web design and cloud deployment.
+
+## ✨ Key Features
+
+### Community and Social Networking
+
+- Browse a community fitness feed.
+- Filter posts by activity, author, tag, search term or date.
+- Create, edit and delete workout posts.
+- Upload workout photos.
+- Follow other athletes.
+- Like, comment on and save favourite posts.
+- Personalise your profile with a display name and biography.
+- View your posts and follower count.
+
+### Training and Fitness
+
+- Explore exercises through the GymFit API integration.
+- Configure personal training preferences.
+- Discover workout ideas and training guides.
+- Access fitness calculators and training tools.
+- Explore AI-powered fitness coaching when configured.
+- Access original offline starter exercise guides.
+
+### Gym Discovery
+
+- Search gyms by country, city or postcode.
+- Discover nearby gyms using Geoapify.
+- Explore the built-in central London gym directory.
+- Recommend and rate gyms.
+- Share workout posts from gym pages.
+- Access Google Maps search links.
+
+Live gym search results depend on external API coverage and availability. Users should verify addresses before visiting or recommending locations.
+
+### Friends and Messaging
+
+- Send and accept friend requests.
+- Exchange messages after mutual friend acceptance.
+- View conversation history.
+- Receive conversation updates automatically in server mode.
+
+Messages are restricted to participants through the application but are stored unencrypted in SQLite. Removing a friend prevents new messages while retaining conversation history.
+
+### Music and Motivation
+
+- Share public Spotify, Apple Music and YouTube playlist links.
+- Discover community music recommendations.
+- Receive daily motivational quotes through API Ninjas.
+- Access offline motivational prompts when external services are unavailable.
+
+Audio playback remains on the original music provider's website.
+
+### User Experience
+
+- Responsive interface.
+- Light and dark themes.
+- Locally bundled Manrope font.
+- Private saved posts.
+- Processed workout photo uploads.
+- Browser-based offline demonstration.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive design |
+| Vanilla JavaScript | Client-side functionality |
+| Node.js | Backend runtime |
+| Express.js | Web server and REST API |
+| SQLite | Database and persistent data storage |
+| GymFit API | Exercise and fitness information |
+| Geoapify API | Gym and location discovery |
+| API Ninjas | Motivational quotes |
+| OpenAI API | Optional AI fitness coaching |
+| GitHub Actions | Automated testing |
+| Render | Cloud hosting and deployment |
+
+## 🚀 Ways to Use Gym Mates
+
+### Option 1 — Live Website (Recommended)
+
+Visit the deployed application:
+
+**[https://gym-mates-ok2e.onrender.com/](https://gym-mates-ok2e.onrender.com/)**
+
+Create an account to explore the full application, including community features and configured server-side integrations.
+
+No local installation is required.
+
+### Option 2 — Run Locally
+
+#### Prerequisites
+
+- Node.js 24.15 or later
+- npm
+- Git
+- API keys for optional external integrations
+
+#### Installation
+
+Clone the repository:
+
+```sh
+git clone https://github.com/Maruf508/gym-mates.git
+cd gym-mates
+```
+
+Install the dependencies:
 
 ```sh
 npm ci
-npm test
+```
+
+Copy `.env.example` to a new file named `.env`.
+
+Configure the required environment variables and start the application:
+
+```sh
 npm start
 ```
 
-Visit [localhost on port 8080](http://127.0.0.1:8080). Choose **Create account** to publish a post. The example members have no login credentials. Try a second account in a private window to test following and commenting. Reload to see changes from another browser.
+Open the application in your browser:
 
-## Training and integration guide
+[http://localhost:8080](http://localhost:8080)
 
-See [SETUP.md](SETUP.md) for live services, account setup, deployment, tests and known limits. Start in Train → Settings, confirm your preferences and open Workout. Exercise data by [GymFit (gymfit-api.com)](https://www.gymfit-api.com). The offline library contains separate, original starter guides.
+Select **Create account** to register and publish your first workout post.
 
-## Features
+The example community members do not have login credentials. To test social interactions, create a second account using a private browser window.
 
-- Browse the community feed or filter it by activity, author, tag, search term or date order.
-- Write and edit workout updates, attach photos and delete your own posts.
-- Follow people, like posts, save favourites and join conversations.
-- Personalise a display name and bio. Find your posts and follower count on your profile.
-- Switch between light and dark themes with the moon icon. Manrope is bundled locally.
-- Search gyms by country and postcode prefix, submit a recommendation, rate it and post from the gym page. Try the built-in central London directory or search for a city or postcode. Community ratings come from members.
-- For live discovery, enter a full postcode and choose **Search**. This optional action sends the search to Geoapify through the Node server. Results depend on coverage and availability. Check the address before recommending a result. The Google Maps link is a separate search.
-- Send friend requests and chat after mutual acceptance. The demo includes a conversation with Nina and an incoming request from Sam. In server mode open chats check for updates every four seconds. Refresh Friends for new requests. Messages are restricted to participants via the app and are stored unencrypted in SQLite. Removing a friend stops new messages and retains the history.
-- Share public Spotify, Apple Music or YouTube playlist URLs and like recommendations. Starter cards link to Spotify searches. Audio stays on the provider’s site.
+### Option 3 — Offline Browser Demo
 
-## Daily motivation
+Download the repository and open [docs/index.html](docs/index.html) in a modern browser.
 
-The static demo rotates original prompts by UTC day and works offline. Quotes require no browser key. Live quotes are available in the Node application. For API Ninjas in the Node version, create a private file called `.env` beside `server.js` before running `npm start`. Set `API_NINJAS_KEY=your_new_key_here` or use the host’s secret settings. Keep this value out of docs, commits and screenshots.
+The offline demo:
 
-The server caches the daily quote until midnight UTC. Refresh requests a random quote with a 15-second cache. If the daily endpoint fails, the server can supply a quote from the general endpoint. Missing credentials or outages leave the local collection available. The server sends only quote text and author to the client. See [API Ninjas Quotes](https://api-ninjas.com/api/quotes).
+- Requires no installation.
+- Requires no account or password.
+- Starts with the fictional Alex Morgan profile.
+- Supports example posts, follows and saved content.
+- Stores changes locally in your browser.
+- Can be reset using the Reset option in the More menu.
 
+The offline demo does not connect to the shared server database or live server-side API integrations.
 
-All example accounts, comments and workouts are fictional. The six workout photos in [docs/images](docs/images) are AI-generated illustrations.
+## 🔑 Environment Variables
 
-## Architecture
+Gym Mates supports optional external services through server-side environment variables.
 
-The frontend uses HTML, CSS and vanilla JavaScript. [community.js](docs/community.js) shares the feed rules between the demo and server. In full mode Express identifies the account from a session cookie and checks ownership on the server. SQLite keeps accounts, session digests, image bytes and a community JSON snapshot in separate tables. Changes to posts and their images commit together.
+Create a private `.env` file beside `server.js` when running locally, or configure the variables through your hosting provider.
 
-| Route | Purpose |
+| Variable | Description |
 | --- | --- |
-| GET /api/state | Public community content and the current account’s own saves, friendships and messages |
-| POST /api/auth | Register or sign in |
-| POST /api/logout | Invalidate the current session |
-| POST /api/change | Update profiles, posts, comments, likes, follows or saves |
-| GET /api/photos/:id | Read a processed public photo |
+| `GYMFIT_API_KEY` | Exercise and fitness data |
+| `GEOAPIFY_API_KEY` | Live gym and location discovery |
+| `API_NINJAS_KEY` | Daily motivational quotes |
+| `OPENAI_API_KEY` | AI-powered fitness coaching |
+| `NODE_ENV` | Application environment |
+| `HOST` | Server binding address |
+| `PORT` | Application port |
+| `SEED` | Enable or disable example community content |
 
-Passwords use salted scrypt. Session cookies are HTTP-only, expire after seven days and use Secure in production. Writes require a custom header and same-site cookies. The server checks JPEG, PNG and WebP content, limits files to 5 MiB and 16 megapixels, and converts still images to WebP without retaining the original file or its metadata.
+### API Providers
 
-## Hosting options
+- [GymFit API](https://www.gymfit-api.com/)
+- [Geoapify](https://www.geoapify.com/)
+- [API Ninjas](https://api-ninjas.com/)
+- [OpenAI API](https://platform.openai.com/)
 
-For a static GitHub Pages demo, publish the **/docs** directory of the main branch. Keep the relative asset paths intact. Only the sandbox runs there. The demo never asks for passwords.
+Never commit API keys or your private `.env` file to GitHub. Keep all credentials in local environment files or secure hosting environment settings.
 
-For shared accounts, run the Node app separately with persistent storage. Defaults are HOST=127.0.0.1 and PORT=8080. Set HOST=0.0.0.0 only when the hosting environment requires it. Use HTTPS with NODE_ENV=production. Set SEED=0 before first start to omit the example community. Data lives in data/gym.sqlite relative to the working directory. Keep the whole data directory private and backed up. No key is required for local prompts. Review [map tile usage](https://operations.osmfoundation.org/policies/tiles/) and your Geoapify limits before wider deployment.
+External integrations may require separate subscriptions or usage credits.
 
-This is a small, single-process portfolio application. The full feed is loaded at once. Before opening registration at scale, add pagination, moderation and reporting, storage quotas, account recovery and operational monitoring. Review rate limits for your proxy setup. Posts, photos, comments, follows and likes are public.
+See [SETUP.md](SETUP.md) for detailed configuration instructions.
 
-## Tests
+## 💬 Daily Motivation
 
-Run `npm test` for the Node test suite against a temporary in-memory database. It checks account handling, author permissions, private saves, follow and like toggles, input validation, image processing and session revocation. GitHub Actions runs the same command on pushes and pull requests.
+Gym Mates provides motivational content through both online and offline modes.
 
-## Credits
+The static demonstration rotates original motivational prompts by UTC day without requiring an API key.
 
-Gym discovery is [powered by Geoapify](https://www.geoapify.com/). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See docs/osm.txt for credits. Manrope and i18n-iso-countries licence notices are in docs.
+The Node.js application supports live quotes through API Ninjas.
 
-## Author
+- Daily quotes are cached until midnight UTC.
+- Refresh requests use a 15-second cache.
+- Alternative quote endpoints can be used when the daily endpoint fails.
+- Offline prompts remain available when credentials are missing or external services are unavailable.
 
-[Maruf](https://github.com/Maruf508) · Developer of Gym Mates.
+Only the quote text and author are returned to the client.
+
+See [API Ninjas Quotes](https://api-ninjas.com/api/quotes) for additional information.
+
+## 🏗️ Application Architecture
+
+Gym Mates uses a frontend built with HTML, CSS and vanilla JavaScript, supported by a Node.js and Express backend.
+
+```text
+User Browser
+     |
+     v
+HTML / CSS / JavaScript
+     |
+     v
+Node.js + Express Server
+     |
+     +-- SQLite Database
+     |
+     +-- GymFit API
+     |
+     +-- Geoapify API
+     |
+     +-- API Ninjas
+     |
+     +-- OpenAI API
+```
+
+The shared [community.js](docs/community.js) module provides common feed rules for both the offline demonstration and full application.
+
+In server mode, Express identifies users through session cookies and validates ownership before allowing account-specific changes.
+
+SQLite stores accounts, session digests, image data and community information in separate tables. Post and image changes are committed together.
+
+### REST API Endpoints
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/state` | Retrieve community content and account-specific information |
+| POST | `/api/auth` | Register or sign in |
+| POST | `/api/logout` | Invalidate the current session |
+| POST | `/api/change` | Update profiles, posts, comments, likes, follows or saves |
+| GET | `/api/photos/:id` | Retrieve a processed public photo |
+
+## 🔒 Security and Privacy
+
+The application includes several security and privacy measures:
+
+- Salted scrypt password hashing.
+- HTTP-only session cookies.
+- Seven-day session expiration.
+- Secure cookies in production.
+- Server-side ownership and permission checks.
+- Custom header and same-site cookie requirements for write operations.
+- Image content validation.
+- JPEG, PNG and WebP image support.
+- Maximum image upload size of 5 MiB.
+- Maximum image resolution of 16 megapixels.
+- Conversion of still images to WebP.
+- Removal of original image metadata.
+- Server-side storage of API credentials.
+
+Posts, photos, comments, follows and likes are public. Saved posts are private.
+
+This is a portfolio application rather than a production-scale social network. Users should avoid uploading sensitive personal information.
+
+## ☁️ Cloud Deployment
+
+### Render — Full Application
+
+Gym Mates is hosted on Render:
+
+**[Launch the live application](https://gym-mates-ok2e.onrender.com/)**
+
+The Node.js web service provides the frontend, backend, database access and configured external API integrations.
+
+Typical deployment configuration:
+
+| Setting | Value |
+| --- | --- |
+| Runtime | Node.js |
+| Branch | main |
+| Build Command | `npm ci` |
+| Start Command | `npm start` |
+| Host | `0.0.0.0` |
+| Environment | production |
+
+API credentials are configured through Render's secure environment variable settings.
+
+The application uses SQLite, with data stored in:
+
+```text
+data/gym.sqlite
+```
+
+Persistent storage is required to retain database records across service restarts and deployments. Without persistent storage, user accounts and community data may be lost.
+
+### GitHub Pages — Static Demonstration
+
+The project also supports static hosting through GitHub Pages.
+
+Publish the `/docs` directory from the `main` branch and preserve all relative asset paths.
+
+GitHub Pages supports the offline demonstration only. It does not provide the Node.js backend, shared accounts, SQLite database or server-side API integrations.
+
+## 🧪 Automated Testing
+
+Run the test suite locally:
+
+```sh
+npm test
+```
+
+The tests use a temporary in-memory database and cover:
+
+- Account registration and authentication.
+- Author permissions.
+- Private saved posts.
+- Follow and like toggles.
+- Input validation.
+- Image processing.
+- Session revocation.
+
+GitHub Actions runs the same test command on pushes and pull requests.
+
+See [RELEASE.md](RELEASE.md) for release checks.
+
+## 📈 Future Improvements
+
+Potential improvements for future releases include:
+
+- Feed pagination.
+- Community moderation and reporting.
+- Account recovery.
+- Storage quotas.
+- Improved operational monitoring.
+- Additional privacy controls.
+- Improved scalability.
+- Production deployment and database enhancements.
+
+Gym Mates is currently designed as a small, single-process portfolio application. Additional safeguards and infrastructure should be implemented before opening registration at scale.
+
+## 📚 Documentation
+
+- [Setup and Integration Guide](SETUP.md)
+- [Release Checks](RELEASE.md)
+- [Offline Browser Demo](docs/index.html)
+- [Source Code](https://github.com/Maruf508/gym-mates)
+- [Live Application](https://gym-mates-ok2e.onrender.com/)
+
+## 🙏 Credits
+
+- Exercise information provided by [GymFit](https://www.gymfit-api.com/).
+- Gym discovery powered by [Geoapify](https://www.geoapify.com/).
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- Motivational quote integration provided by [API Ninjas](https://api-ninjas.com/).
+- Optional AI integration powered by [OpenAI](https://openai.com/).
+- Manrope font and i18n-iso-countries licence notices are included in the `docs` directory.
+
+See [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/) before wider deployment.
+
+All example accounts, comments and workouts are fictional. The six workout photographs in [docs/images](docs/images) are AI-generated illustrations.
+
+## 👨‍💻 Author
+
+**Maruf**
+
+Developer and creator of Gym Mates.
+
+- GitHub: [Maruf508](https://github.com/Maruf508)
+- Project: [Gym Mates Repository](https://github.com/Maruf508/gym-mates)
+- Live Application: [Gym Mates on Render](https://gym-mates-ok2e.onrender.com/)
+
+---
+
+**Gym Mates — Bringing fitness, technology and community together.**
+
+If you find this project interesting, consider giving the repository a ⭐ on GitHub.
